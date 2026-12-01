@@ -42,21 +42,21 @@ jobs:
           set -eo pipefail
           export WORKSPACE="${GITHUB_WORKSPACE}"
           export PACKAGES_PATH="${WORKSPACE}/edk2:${WORKSPACE}/edk2-platforms"
-          export GCC5_AARCH64_PREFIX="aarch64-linux-gnu-"
+          export GCC_AARCH64_PREFIX="aarch64-linux-gnu-"
           cd "${WORKSPACE}/edk2"
           source edksetup.sh
           make -C BaseTools
           build \
             -a AARCH64 \
-            -t GCC5 \
+            -t GCC \
             -p Platform/ARM/VExpressPkg/ArmVExpress-FVP-AArch64.dsc \
             -b DEBUG
-          test -s "${WORKSPACE}/Build/ArmVExpress-FVP-AArch64/DEBUG_GCC5/FV/FVP_AARCH64_EFI.fd"
+          test -s "${WORKSPACE}/Build/ArmVExpress-FVP-AArch64/DEBUG_GCC/FV/FVP_AARCH64_EFI.fd"
 
       - name: Upload FVP reference artifact
         uses: actions/upload-artifact@v4
         with:
           name: fvp-reference-not-phone-firmware
-          path: Build/ArmVExpress-FVP-AArch64/DEBUG_GCC5/FV/FVP_AARCH64_EFI.fd
+          path: Build/ArmVExpress-FVP-AArch64/DEBUG_GCC/FV/FVP_AARCH64_EFI.fd
           if-no-files-found: error
           retention-days: 7
