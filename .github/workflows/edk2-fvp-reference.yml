@@ -39,7 +39,7 @@ jobs:
       - name: Build ARM64 FVP reference platform
         shell: bash
         run: |
-          set -euxo pipefail
+          set -eo pipefail
           export WORKSPACE="${GITHUB_WORKSPACE}"
           export PACKAGES_PATH="${WORKSPACE}/edk2:${WORKSPACE}/edk2-platforms"
           export GCC5_AARCH64_PREFIX="aarch64-linux-gnu-"
